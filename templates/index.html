@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Discovery Call — Begin Your Journey</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+  <div class="brand">
+    <div class="brand-eyebrow">Confidence Coaching</div>
+    <div class="brand-title">Begin Your <em>Transformation</em></div>
+  </div>
+
+  <div class="card">
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-label">Your Journey</span>
+        <span class="progress-fraction"><span id="stepNum">1</span> / 4</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 25%"></div>
+      </div>
+    </div>
+
+    <form id="form" novalidate>
+
+      <!-- STEP 1 -->
+      <div class="step active" id="step1">
+        <div class="step-header">
+          <span class="step-tag">Step 01 — Introduction</span>
+          <h2 class="step-title">Confidence Check-in</h2>
+          <p class="step-sub">Before we pick up the brush, let's look at your current canvas.</p>
+        </div>
+        <div class="field-group">
+          <div class="field">
+            <label>Your Name</label>
+            <input type="text" name="name" placeholder="e.g. Priya Sharma" required>
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="+91 98765 43210" required>
+          </div>
+        </div>
+        <div class="nav">
+          <div class="btn-spacer"></div>
+          <button type="button" class="btn btn-primary" onclick="goNext()">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step" id="step2">
+        <div class="step-header">
+          <span class="step-tag">Step 02 — Path</span>
+          <h2 class="step-title">Choose Your Path</h2>
+          <p class="step-sub">This journey is about growth — yours, your child's, or both.</p>
+        </div>
+
+        <div class="path-grid">
+          <label class="path-card">
+            <input type="radio" name="path" value="me" required>
+            <div class="path-card-body">
+              <span class="path-card-icon">🌱</span>
+              <span class="path-card-label">For Me</span>
+            </div>
+          </label>
+          <label class="path-card">
+            <input type="radio" name="path" value="child">
+            <div class="path-card-body">
+              <span class="path-card-icon">⭐</span>
+              <span class="path-card-label">My Child</span>
+            </div>
+          </label>
+          <label class="path-card">
+            <input type="radio" name="path" value="both">
+            <div class="path-card-body">
+              <span class="path-card-icon">💛</span>
+              <span class="path-card-label">Both of Us</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="nav">
+          <button type="button" class="btn btn-ghost" onclick="goPrev()">← Back</button>
+          <button type="button" class="btn btn-primary" onclick="goNext()">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step" id="step3">
+        <div class="step-header">
+          <span class="step-tag">Step 03 — Audit</span>
+          <h2 class="step-title">The Audit</h2>
+          <p class="step-sub">Check everything that resonates. Awareness is the first step.</p>
+        </div>
+
+        <div id="meSection" class="audit-section" style="display:none">
+          <p class="audit-heading">For You</p>
+          <div class="audit-list">
+            <label class="audit-item">
+              <input type="checkbox" name="me" value="working_for_others">
+              <span class="audit-check"></span>
+              <span class="audit-item-text">Working for others, not myself</span>
+            </label>
+            <label class="audit-item">
+              <input type="checkbox" name="me" value="procrastinating">
+              <span class="audit-check"></span>
+              <span class="audit-item-text">Stuck in procrastination loops</span>
+            </label>
+            <label class="audit-item">
+              <input type="checkbox" name="me" value="voice_silent">
+              <span class="audit-check"></span>
+              <span class="audit-item-text">My voice stays silent</span>
+            </label>
+            <label class="audit-item">
+              <input type="checkbox" name="me" value="firefighting">
+              <span class="audit-check"></span>
+              <span class="audit-item-text">Always in firefighting mode</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="childSection" class="audit-section" style="display:none">
+          <div id="childDivider" class="section-divider" style="display:none"></div>
+          <p class="audit-heading">For Your Child</p>
+          <div class="audit-list">
+            <label class="audit-item">
+              <input type="checkbox" name="child" value="speak_confidently">
+              <span class="audit-check"></span>
+              <span class="audit-item-text">Struggles to speak confidently</span>
+            </label>
+            <label class="audit-item">
+              <input type="checkbox" name="child" value="fear_of_mistakes">
+              <span class="audit-check"></span>
+              <span class="audit-item-text">Paralysed by fear of mistakes</span>
+            </label>
+            <label class="audit-item">
+              <input type="checkbox" name="child" value="social_confidence">
+              <span class="audit-check"></span>
+              <span class="audit-item-text">Lacks social confidence</span>
+            </label>
+            <label class="audit-item">
+              <input type="checkbox" name="child" value="express_emotions">
+              <span class="audit-check"></span>
+              <span class="audit-item-text">Can't express emotions freely</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="nav">
+          <button type="button" class="btn btn-ghost" onclick="goPrev()">← Back</button>
+          <button type="button" class="btn btn-primary" onclick="goNext()">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step" id="step4">
+        <div class="step-header">
+          <span class="step-tag">Step 04 — Vision</span>
+          <h2 class="step-title">The Vision</h2>
+          <p class="step-sub">Paint the picture. What does life look like in 21 days?</p>
+        </div>
+
+        <div class="field">
+          <label>Describe your transformation</label>
+          <textarea name="vision" placeholder="In 21 days, I want to feel…" required></textarea>
+        </div>
+
+        <span class="field-label">What's been holding you back?</span>
+        <div class="block-grid">
+          <label class="block-card">
+            <input type="radio" name="block" value="no_plan" required>
+            <div class="block-card-body">
+              <span class="block-card-emoji">🗺️</span>
+              <span class="block-card-text">No Plan</span>
+            </div>
+          </label>
+          <label class="block-card">
+            <input type="radio" name="block" value="fear">
+            <div class="block-card-body">
+              <span class="block-card-emoji">😶</span>
+              <span class="block-card-text">Fear</span>
+            </div>
+          </label>
+          <label class="block-card">
+            <input type="radio" name="block" value="no_tools">
+            <div class="block-card-body">
+              <span class="block-card-emoji">🧰</span>
+              <span class="block-card-text">No Tools</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="nav">
+          <button type="button" class="btn btn-ghost" onclick="goPrev()">← Back</button>
+          <button type="submit" class="btn btn-primary btn-submit">Book My Call ✦</button>
+        </div>
+      </div>
+
+    </form>
+
+    <!-- Success -->
+    <div class="success" id="success">
+      <span class="success-icon">✦</span>
+      <h2 class="success-title">You're on your way.</h2>
+      <p class="success-sub">Thank you for taking this step.<br>We'll be in touch to confirm your discovery call.</p>
+    </div>
+
+  </div><!-- /.card -->
+</div><!-- /.wrapper -->
+
+<script>
+  let currentStep = 1;
+  const TOTAL = 4;
+
+  function updateProgress(step) {
+    document.getElementById('stepNum').textContent = step;
+    document.getElementById('progressFill').style.width = (step / TOTAL * 100) + '%';
+  }
+
+  function showStep(step) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + step).classList.add('active');
+    updateProgress(step);
+  }
+
+  function goNext() {
+    if (currentStep === 1) {
+      const name  = document.querySelector('[name="name"]').value.trim();
+      const email = document.querySelector('[name="email"]').value.trim();
+      const phone = document.querySelector('[name="phone"]').value.trim();
+      if (!name || !email || !phone) {
+        shakeStep('step1'); return;
+      }
+    }
+    if (currentStep === 2) {
+      const path = document.querySelector('[name="path"]:checked');
+      if (!path) { shakeStep('step2'); return; }
+      applyConditional(path.value);
+    }
+    if (currentStep < TOTAL) {
+      currentStep++;
+      showStep(currentStep);
+    }
+  }
+
+  function goPrev() {
+    if (currentStep > 1) { currentStep--; showStep(currentStep); }
+  }
+
+  function applyConditional(path) {
+    const me    = document.getElementById('meSection');
+    const child = document.getElementById('childSection');
+    const divider = document.getElementById('childDivider');
+    me.style.display    = (path === 'me'    || path === 'both') ? 'block' : 'none';
+    child.style.display = (path === 'child' || path === 'both') ? 'block' : 'none';
+    divider.style.display = (path === 'both') ? 'block' : 'none';
+  }
+
+  function shakeStep(id) {
+    const el = document.getElementById(id);
+    el.style.animation = 'none';
+    el.style.transform = 'translateX(0)';
+    let count = 0;
+    const shake = setInterval(() => {
+      el.style.transform = count % 2 === 0 ? 'translateX(6px)' : 'translateX(-6px)';
+      count++;
+      if (count > 5) { clearInterval(shake); el.style.transform = ''; }
+    }, 60);
+  }
+
+  document.getElementById('form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const name = document.querySelector('[name="name"]').value;
+  const email = document.querySelector('[name="email"]').value;
+  const phone = document.querySelector('[name="phone"]').value;
+  const path = document.querySelector('[name="path"]:checked')?.value;
+
+  const me = Array.from(document.querySelectorAll('[name="me"]:checked')).map(i => i.value);
+  const child = Array.from(document.querySelectorAll('[name="child"]:checked')).map(i => i.value);
+
+  const vision = document.querySelector('[name="vision"]').value;
+  const block = document.querySelector('[name="block"]:checked')?.value;
+
+  try {
+    const response = await fetch('/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name, email, phone, path, me, child, vision, block
+      })
+    });
+
+    const result = await response.json();
+
+    if (result.status === "success") {
+      document.getElementById('form').style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+    } else {
+      alert("Error: " + result.message);
+    }
+
+  } catch (error) {
+    alert("Something went wrong!");
+    console.error(error);
+  }
+});
+</script>
+</body>
+</html>
