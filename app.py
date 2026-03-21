@@ -10,7 +10,23 @@ scope = [
     "https://spreadsheets.google.com/feeds",
     "https://www.googleapis.com/auth/drive"
 ]
-creds  = ServiceAccountCredentials.from_json_keyfile_name("credentials.json", scope)
+import os
+import json
+from oauth2client.service_account import ServiceAccountCredentials
+
+scope = [
+    "https://spreadsheets.google.com/feeds",
+    "https://www.googleapis.com/auth/drive"
+]
+
+# 🔐 Load from Render environment
+creds_json = os.environ.get("GOOGLE_CREDENTIALS")
+
+if not creds_json:
+    raise Exception("GOOGLE_CREDENTIALS not found")
+
+creds_dict = json.loads(creds_json)
+creds = ServiceAccountCredentials.from_json_keyfile_dict(creds_dict, scope)
 client = gspread.authorize(creds)
 
 SHEET_ID = "1qqnpIQPccfFX8BaC-yaaTaUfSpoLdOMh6gS748WsYts"
